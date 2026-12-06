@@ -7,8 +7,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useLogin from "../Hooks/useLogin";
 import { useState } from "react";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
+import { GoogleLogin } from "@react-oauth/google";
 
-
+//client id =560640603463-f65gc3hobf2bh01gi22qeovv37s35h8b.apps.googleusercontent.com
 
 
 export default function Loginform() {
@@ -43,7 +44,16 @@ export default function Loginform() {
             <div className="relative after:absolute after:w-4/12 after:h-1 after:bg-[#E2E8F0] after:right-0 after:top-1/2 after:-translate-y-1/2  before:absolute before:w-4/12 before:h-1 before:bg-[#E2E8F0] before:left-0 before:top-1/2 before:-translate-y-1/2">
               <p className="text-[#475569] text-center">or continue with</p>
             </div>
-            <button className=" border border-[#475569] cursor-pointer  transition-all duration-200 hover:bg-gray-100 w-full rounded-xl p-2 text-xs">Google <span><FontAwesomeIcon className="text-red-500" icon={faGoogle} /></span></button>
+            <GoogleLogin
+            onSuccess={(response)=>{
+              console.log(response)
+            }}
+            onError={()=>{
+              console.log("failed");
+              
+            }}
+
+            />
             <p className="text-[#475569] text-xs text-center">Don't have an account yet?  <Link to={'/signup'} className="text-[#3D6FE8]">Start your coding journey</Link></p>
 
           </div>
