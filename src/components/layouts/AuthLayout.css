@@ -1,0 +1,142 @@
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.auth-sidebar {
+  background-color: #0e2149;
+  color: #ffffff;
+  padding: 28px 24px 40px;
+  position: relative;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  
+}
+
+.auth-sidebar .sidebar-circle {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background-color: rgba(61, 111, 232, 0.12);
+  pointer-events: none;
+}
+
+.auth-sidebar .circle-top {
+  top: -80px;
+  right: -70px;
+}
+
+.auth-sidebar .circle-bottom {
+  bottom: -90px;
+  left: -80px;
+}
+
+.auth-sidebar .sidebar-logo {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: fit-content;
+}
+
+.auth-sidebar .sidebar-logo img {
+  height: 36px;
+  display: block;
+}
+
+.auth-sidebar .sidebar-center {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding-top: 32px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+}
+
+.auth-sidebar .illustration-frame {
+  background-color: #152c5b;
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid #233f7a;
+  box-shadow: 0 16px 32px rgba(6, 15, 36, 0.35);
+}
+
+.auth-sidebar .illustration-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+
+.auth-sidebar .sidebar-caption {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 20px 24px;
+}
+
+.auth-content {
+  width: 100%;
+  max-width: 580px;
+  margin: auto;
+}
+
+.auth-footer {
+  width: 100%;
+  max-width: 820px;
+  margin: 40px auto 0;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.auth-footer__links {
+  display: flex;
+  gap: 18px;
+}
+
+.auth-footer__links a {
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.auth-footer__links a:hover {
+  color: #0e2149;
+}
+
+@media (min-width: 1024px) {
+  .auth-layout {
+    flex-direction: row;
+  }
+
+  .auth-sidebar {
+    width: 37%;
+    min-height: 100vh;
+    padding: 36px 40px;
+    position: sticky;
+    top: 0;
+    display: flex;
+  }
+
+  .auth-main {
+    width: 63%;
+    padding: 48px 40px 24px;
+  }
+}

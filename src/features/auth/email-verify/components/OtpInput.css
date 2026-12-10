@@ -1,0 +1,74 @@
+.otp-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px 0 28px;
+}
+
+.otp-box {
+  width: 48px;
+  height: 54px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #f8faff;
+  color: #0e2149;
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.otp-box:focus {
+  border-color: #2958d4;
+  box-shadow: 0 0 0 3px rgba(41, 88, 212, 0.18);
+  transform: translateY(-2px);
+}
+
+/* الخانة الممتلئة تتحول للأزرق مع رقم أبيض مثل التصميم */
+.otp-box.filled {
+  background-color: #2958d4;
+  border-color: #2958d4;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .otp-group {
+    gap: 14px;
+  }
+
+  .otp-box {
+    width: 58px;
+    height: 62px;
+    font-size: 1.65rem;
+  }
+}
+/* حالة الخطأ عند إدخال كود غير صحيح */
+.otp-group--error {
+  animation: otpShake 0.4s ease-in-out;
+}
+
+.otp-group--error .otp-box {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+@keyframes otpShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}

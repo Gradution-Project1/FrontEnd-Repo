@@ -1,0 +1,95 @@
+.hero-section {
+  background-color: #0e2149;
+  padding: 60px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.circle-decoration-section {
+  width: 384px;
+  height: 384px;
+  background-color: #3d6fe81a;
+  border-radius: 50%;
+  position: absolute;
+  pointer-events: none;
+}
+
+.circle--top-right {
+  top: -162px;
+  right: -110px;
+}
+
+.circle--bottom-left {
+  bottom: -200px;
+  left: -147px;
+}
+
+.hero-section .container {
+  width: 90%;
+  max-width: 1280px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-section .content h2 {
+  font-size: 2.2rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.hero-section .content p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 25px 0;
+  max-width: 560px;
+}
+
+.text-blue {
+  color: #3d6fe8;
+}
+
+.hero-section .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero-section .btn {
+  border-radius: 12px;
+  padding: 15px 24px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-section .btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-section .white-btn {
+  background-color: #ffffff;
+  color: #3d6fe8;
+}
+
+.hero-section .white-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.hero-section .blue-btn {
+  background-color: #3d6fe8;
+  color: #ffffff;
+}
+
+.hero-section .blue-btn:hover {
+  background-color: #2f5ed1;
+}
+
+@media (min-width: 1024px) {
+  .hero-section .content h2 {
+    font-size: 2.75rem;
+  }
+}

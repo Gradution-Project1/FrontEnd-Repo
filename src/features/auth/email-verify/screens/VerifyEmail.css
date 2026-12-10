@@ -1,0 +1,90 @@
+.verify-section {
+  text-align: center;
+  max-width: 440px;
+  margin: auto;
+}
+
+.verify-section h1 {
+  color: #0e2149;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 1024px) {
+  .verify-section h1 {
+    font-size: 2.15rem;
+  }
+}
+
+.verify-section .verify-subtitle {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.verify-section .verify-email {
+  color: #2958d4;
+  font-weight: 600;
+}
+
+.verify-section .verify-btn {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  background-color: #2958d4;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.verify-section .verify-btn:hover:not(:disabled) {
+  background-color: #1e46b3;
+  transform: translateY(-2px);
+}
+
+.verify-section .verify-btn:disabled {
+  background-color: #e8eefb;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.verify-section .resend-text {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.verify-section .resend-btn {
+  background: none;
+  border: none;
+  color: #2958d4;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.verify-section .resend-btn:hover {
+  text-decoration: underline;
+}
+
+.verify-section .resend-timer {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.verify-section .verify-error-msg {
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: -14px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}

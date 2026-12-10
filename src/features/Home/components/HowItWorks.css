@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap");
+
+.how-it-works {
+  background-color: #eff3fe;
+  padding: 70px 0 50px;
+}
+
+.how-it-works .container {
+  width: 90%;
+  max-width: 1140px;
+  margin: auto;
+}
+
+.how-it-works .section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.how-it-works .section-header .section-tag {
+  display: inline-block;
+  color: #2958d4;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.how-it-works .section-header h2 {
+  color: #0e2149;
+  font-size: 1.85rem;
+  line-height: 1.3;
+  margin: 12px auto 0;
+  max-width: 620px;
+}
+
+@media (min-width: 1024px) {
+  .how-it-works .section-header h2 {
+    font-size: 2.25rem;
+  }
+}
+
+.how-it-works .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.how-it-works .step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.how-it-works .step-text {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #2958d4;
+  box-shadow: 0 6px 20px rgba(14, 33, 73, 0.05);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.how-it-works .step-text:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(41, 88, 212, 0.12);
+}
+
+.how-it-works .step-text .step__number {
+  width: 32px;
+  height: 32px;
+  background-color: #2958d4;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.how-it-works .step-text .step__content h3 {
+  font-size: 1.15rem;
+  color: #0e2149;
+  font-weight: 700;
+}
+
+.how-it-works .step-text .step__content p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+/* الصور وكارت الكود */
+.how-it-works .step-item .image {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+}
+
+.how-it-works .step-item .image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* كارت الكود في الخطوة الثانية */
+.how-it-works .step2 .image.code {
+  display: block;
+  background-color: #0e2149;
+  padding: 18px 22px;
+  border-radius: 20px;
+  border: 1px solid #334e88;
+  box-shadow: 0 14px 30px rgba(14, 33, 73, 0.18);
+}
+
+.how-it-works .step2 .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e3a73;
+}
+
+.how-it-works .step2 .colors {
+  display: flex;
+  gap: 6px;
+}
+
+.how-it-works .step2 .colors span {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.how-it-works .step2 .header .title {
+  color: #ffc929;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: "Source Code Pro", monospace;
+}
+
+.how-it-works .step2 .code .code__body > div {
+  background-color: #162e63;
+  color: #ffffff;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+
+.how-it-works .step2 .code__snippet pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.how-it-works .step2 .code__snippet code {
+  font-family: "Source Code Pro", monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+.how-it-works .text-yellow {
+  color: #ffc929;
+}
+
+.how-it-works .step2 .code h5 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.how-it-works .step2 .code p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+@media (min-width: 1024px) {
+  .how-it-works .steps {
+    gap: 20px;
+  }
+
+  .how-it-works .step-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .how-it-works .step-text {
+    width: 48%;
+  }
+
+  .how-it-works .step-item .image {
+    width: 45%;
+    max-width: 446px;
+  }
+
+  .how-it-works .step2 .image {
+    order: -1;
+  }
+}
