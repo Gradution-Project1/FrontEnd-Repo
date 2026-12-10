@@ -31,7 +31,7 @@ export default function Signupform() {
             <Formfield id={'confirmpassword'} placeholder={'Re-enter your password'} label={'Confirm Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'confirmPassword'} errors={errors} />
 
             <Formfield element={'checkbox'} terms={terms} name={'terms'} setValue={setValue} errors={errors} />
-            <button disabled={!(isDirty && isValid) || isSubmitting} className="text-white bg-[#3D6FE8] disabled:cursor-not-allowed cursor-pointer disabled:hover:bg-[#3D6FE8] transition-all duration-200 hover:bg-[#3d70e8dd] w-full rounded-xl p-3">{!isSubmitting ? 'Sign Up' : <div><FontAwesomeIcon spin icon={faSpinner} /> <span>Signing Up</span></div>}</button>
+            <button disabled={!(isDirty && isValid) || isSubmitting} className="text-white bg-[#3D6FE8] disabled:cursor-not-allowed cursor-pointer disabled:bg-[#e8eefb] disabled:text-[#64748b] transition-all duration-200 focus:outline-[#FCC420] hover:bg-[#3d70e8dd] w-full rounded-xl p-3">{!isSubmitting ? 'Sign Up' : <div><FontAwesomeIcon spin icon={faSpinner} /> <span>Signing Up</span></div>}</button>
             <p className="text-[#475569] text-xs text-center">Already learning with us? <Link to={'/login'} className="text-[#3D6FE8]">Log in to your account</Link></p>
 
           </div>

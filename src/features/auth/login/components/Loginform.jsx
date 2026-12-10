@@ -40,7 +40,7 @@ export default function Loginform() {
               </div>
               <Link className="text-[#2958D4] text-xs">Forgot Password?</Link>
             </div>
-            <button className="text-white bg-[#3D6FE8] cursor-pointer  transition-all duration-200 hover:bg-[#3d70e8dd] w-full rounded-xl p-3">{!isSubmitting ? 'Log In' : <div><FontAwesomeIcon spin icon={faSpinner} /> <span>logging In</span></div>}</button>
+            <button disabled={!(isValid&&isDirty)||isSubmitting} className="text-white disabled:bg-[#e8eefb] disabled:text-[#64748b] focus:outline-[#FCC420] bg-[#3D6FE8] cursor-pointer  transition-all duration-200 hover:bg-[#3d70e8dd] w-full rounded-xl p-3">{!isSubmitting ? 'Log In' : <div><FontAwesomeIcon spin icon={faSpinner} /> <span>logging In</span></div>}</button>
             <div className="relative after:absolute after:w-4/12 after:h-1 after:bg-[#E2E8F0] after:right-0 after:top-1/2 after:-translate-y-1/2  before:absolute before:w-4/12 before:h-1 before:bg-[#E2E8F0] before:left-0 before:top-1/2 before:-translate-y-1/2">
               <p className="text-[#475569] text-center">or continue with</p>
             </div>

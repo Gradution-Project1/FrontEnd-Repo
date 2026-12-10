@@ -3,9 +3,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signupschema } from "../schema/signupschema";
 import { signupservice } from "../services/signupservice";
 import { toast } from "react-toastify";
+import {  useNavigate } from "react-router";
 
 
 export default function useSignup() {
+  const navigate=useNavigate()
     
 const {register,handleSubmit,setValue,setError,watch,formState:{isDirty,isSubmitting,errors,isValid}}=useForm({
     defaultValues:{
@@ -24,7 +26,9 @@ const {register,handleSubmit,setValue,setError,watch,formState:{isDirty,isSubmit
     
     const response=await signupservice(values)
     if(response.status){
-      console.log('success', response.data);
+      toast.success('Signup successful')
+      navigate('/email-verify',{state:{email:values.email}})
+      
       
 
     }else{

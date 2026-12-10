@@ -4,6 +4,8 @@ import { toast } from "react-toastify";
 import { useContext } from "react";
 import { Authcontext } from "../../../../context/Authprovider";
 import Cookies from "js-cookie"
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginschema } from "../schema/Loginschema";
 
 
 export default function useLogin() {
@@ -14,6 +16,7 @@ const {register,handleSubmit,formState:{isDirty,isSubmitting,errors,isValid}}=us
       email:'',
       password:'',
     },
+    resolver:zodResolver(loginschema),
    
     mode:'onChange'
   })
