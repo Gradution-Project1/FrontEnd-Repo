@@ -1,23 +1,45 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signupschema } from "../schema/signupschema";
+import { signupservice } from "../services/signupservice";
+import { toast } from "react-toastify";
 
 
 export default function useSignup() {
     
-const {register,handleSubmit,setValue,watch,formState:{isDirty,isSubmitting,errors,isValid}}=useForm({
+const {register,handleSubmit,setValue,setError,watch,formState:{isDirty,isSubmitting,errors,isValid}}=useForm({
     defaultValues:{
-      fullname:'',
+      firstName:'',
+      lastName:'',
       email:'',
       password:'',
-      Repassword:'',
+      confirmPassword:'',
       terms:false
     },
     resolver:zodResolver(signupschema),
     mode:'onChange'
   })
-  const onsubmit=(values)=>{
+  const onsubmit=async(values)=>{
     console.log(values);
+    
+    const response=await signupservice(values)
+    if(response.status){
+      console.log('success', response.data);
+      
+
+    }else{
+      if(response.message==='Email is already registered.'){
+        setError('email',{message:response.message})
+        toast.error(response.message)
+
+      }else{
+        toast.error(response.message)
+      }
+
+      
+    }
+    
+    
     
 
   }

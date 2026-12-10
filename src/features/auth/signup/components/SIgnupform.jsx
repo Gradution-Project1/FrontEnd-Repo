@@ -21,13 +21,14 @@ export default function Signupform() {
         <form className=" max-w-sm mx-auto w-full " onSubmit={handleSubmit(onsubmit)}>
           <h1 className="font-semibold text-center text-3xl text-[#0E2149]">Start your coding journey!</h1>
           <div className="inputs mt-10 space-y-4">
-            <Formfield id={'name'} placeholder={'e.g Mahmoud Diab'} label={'Full Name'} inputtype={'text'} icon={faUser} element={'input'} register={register} name={'fullname'} errors={errors} />
+            <Formfield id={'firstname'} placeholder={'e.g Mahmoud Diab'} label={'First Name'} inputtype={'text'} icon={faUser} element={'input'} register={register} name={'firstName'} errors={errors} />
+            <Formfield id={'lastname'} placeholder={'e.g Mahmoud Diab'} label={'Last Name'} inputtype={'text'} icon={faUser} element={'input'} register={register} name={'lastName'} errors={errors} />
 
             <Formfield id={'email'} placeholder={'e.g Mahmoud@gmail.com'} label={'Email'} inputtype={'text'} icon={faEnvelope} element={'input'} register={register} name={'email'} errors={errors} />
 
             <Formfield id={'password'} placeholder={'At least 8 characters'} label={'Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'password'} errors={errors} />
 
-            <Formfield id={'confirmpassword'} placeholder={'Re-enter your password'} label={'Confirm Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'Repassword'} errors={errors} />
+            <Formfield id={'confirmpassword'} placeholder={'Re-enter your password'} label={'Confirm Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'confirmPassword'} errors={errors} />
 
             <Formfield element={'checkbox'} terms={terms} name={'terms'} setValue={setValue} errors={errors} />
             <button disabled={!(isDirty && isValid) || isSubmitting} className="text-white bg-[#3D6FE8] disabled:cursor-not-allowed cursor-pointer disabled:hover:bg-[#3D6FE8] transition-all duration-200 hover:bg-[#3d70e8dd] w-full rounded-xl p-3">{!isSubmitting ? 'Sign Up' : <div><FontAwesomeIcon spin icon={faSpinner} /> <span>Signing Up</span></div>}</button>
