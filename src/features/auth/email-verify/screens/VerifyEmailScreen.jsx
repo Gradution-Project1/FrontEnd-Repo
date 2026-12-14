@@ -9,6 +9,7 @@ function VerifyEmailScreen() {
     const {
         otp,
         resendTimer,
+        isResending,
         status,
         errorMessage,
         rafiqMessage,
@@ -48,6 +49,7 @@ function VerifyEmailScreen() {
 
                 <ResendFooter
                     resendTimer={resendTimer}
+                    isResending={isResending}
                     onResend={handleResend}
                 />
             </div>

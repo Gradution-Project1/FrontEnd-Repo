@@ -1,4 +1,4 @@
-export default function ResendFooter({ resendTimer, onResend }) {
+export default function ResendFooter({ resendTimer, isResending, onResend }) {
     return (
         <p className="resend-text">
             Didn&apos;t receive an email?{' '}
@@ -8,9 +8,10 @@ export default function ResendFooter({ resendTimer, onResend }) {
                 <button
                     type="button"
                     onClick={onResend}
+                    disabled={isResending}
                     className="resend-btn"
                 >
-                    Resend
+                    {isResending ? 'Sending...' : 'Resend'}
                 </button>
             )}
         </p>

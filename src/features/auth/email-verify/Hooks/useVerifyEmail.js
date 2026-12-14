@@ -1,12 +1,16 @@
 import { useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import { verifyEmailService } from '../services/verifyEmailService';
+import {
+    verifyEmailService,
+    resendVerificationOtpService,
+} from '../services/verifyEmailService';
 import { Authcontext } from '../../../../context/Authprovider';
 
 export default function useVerifyEmail() {
     const [otp, setOtp] = useState(Array(6).fill(''));
     const [resendTimer, setResendTimer] = useState(0);
+    const [isResending, setIsResending] = useState(false);
     const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'error'
     const [errorMessage, setErrorMessage] = useState('');
     const [rafiqMessage, setRafiqMessage] = useState(
@@ -72,6 +76,11 @@ export default function useVerifyEmail() {
             toast.success('Email verified successfully!');
             navigate('/parental-consent');
         } else {
+            if (response.message?.toLowerCase().includes('already verified')) {
+                toast.info('Your email is already verified!');
+                navigate('/login');
+                return;
+            }
             setStatus('error');
             setErrorMessage(response.message);
             setRafiqMessage("Oops! That code didn't match. Try again!");
@@ -79,18 +88,33 @@ export default function useVerifyEmail() {
         }
     };
 
-    const handleResend = () => {
-        if (resendTimer > 0 || !userEmail) return;
-        setOtp(Array(6).fill(''));
+    const handleResend = async () => {
+        if (resendTimer > 0 || isResending || !userEmail) return;
+
+        setIsResending(true);
         setStatus('idle');
         setErrorMessage('');
-        setResendTimer(30);
-        setRafiqMessage('Sent a fresh code! Check your inbox.');
+        setRafiqMessage('Sending a fresh code to your inbox...');
+
+        const response = await resendVerificationOtpService(userEmail);
+
+        if (response.status) {
+            setOtp(Array(6).fill(''));
+            setResendTimer(30);
+            setRafiqMessage('Sent a fresh code! Check your inbox.');
+            toast.success('A new verification code has been sent to your email.');
+        } else {
+            setRafiqMessage('Could not send a new code right now.');
+            toast.error(response.message);
+        }
+
+        setIsResending(false);
     };
 
     return {
         otp,
         resendTimer,
+        isResending,
         status,
         errorMessage,
         rafiqMessage,
