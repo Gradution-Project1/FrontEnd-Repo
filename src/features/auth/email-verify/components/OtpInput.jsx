@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react';
-import './OtpInput.css';
 
 function OtpInput({ length = 6, value, onChange, hasError = false, disabled = false }) {
     const inputsRef = useRef([]);
 
-    // تركيز تلقائي على أول خانة عند فتح الصفحة
     useEffect(() => {
         inputsRef.current[0]?.focus();
     }, []);
