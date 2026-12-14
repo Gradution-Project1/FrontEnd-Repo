@@ -1,54 +1,35 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-
 import ConsentInfoCard from '../components/ConsentInfoCard';
+import ConsentForm from '../components/ConsentForm';
 import consentIllustration from '/src/assets/parental-consent.png';
 import './ParentalConsent.css';
 import AuthLayout from '../../../../components/layouts/AuthLayout';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import useParentalConsent from '../Hooks/useParentalConsent';
 import {
-  faCircleInfo,
-  faSliders,
-  faShieldHalved,
-} from "@fortawesome/free-solid-svg-icons";
-
-const PRIVACY_CARDS = [
-  {
-    id: "collect",
-    icon: faCircleInfo,
-    title: "Information We Collect",
-    description:
-      "Only a child's first name or nickname, age range, lesson progress, and saved Blocks or Coding projects.",
-  },
-  {
-    id: "use",
-    icon: faSliders,
-    title: "How We Use It",
-    description:
-      "Just to personalize coding lessons, provide AI learning hints, and generate weekly progress insights for parents.",
-  },
-  {
-    id: "control",
-    icon: faShieldHalved,
-    title: "Parent Control",
-    description:
-      "Review, export, or permanently delete your child's profile and data anytime from Parent Settings or by email.",
-  },
-];
+    CONSENT_ICONS,
+    FALLBACK_PRIVACY_CARDS,
+} from '../constants/privacyCardsData';
 
 function ParentalConsentScreen() {
-    const [isGuardianConfirmed, setIsGuardianConfirmed] = useState(false);
-    const [isDataConsented, setIsDataConsented] = useState(false);
-    const navigate = useNavigate();
+    const {
+        isGuardianConfirmed,
+        setIsGuardianConfirmed,
+        isDataConsented,
+        setIsDataConsented,
+        approvalData,
+        isLoadingContent,
+        isSubmitting,
+        canContinue,
+        handleSubmit,
+    } = useParentalConsent();
 
-    const canContinue = isGuardianConfirmed && isDataConsented;
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (!canContinue) return;
-        navigate('/dashboard');
-    };
+    const cardsToRender = approvalData?.content?.length
+        ? approvalData.content.map((item, index) => ({
+            id: index,
+            icon: CONSENT_ICONS[index] || CONSENT_ICONS[0],
+            title: item.heading,
+            description: item.text,
+        }))
+        : FALLBACK_PRIVACY_CARDS;
 
     return (
         <AuthLayout
@@ -61,17 +42,17 @@ function ParentalConsentScreen() {
                         />
                     </div>
                     <p className="sidebar-caption">
-                        Before creating your child's learning profile, please review how
-                        Shater protects their privacy and grant parental permission.
+                        {approvalData?.description ||
+                            "Before creating your child's learning profile, please review how Shater protects their privacy and grant parental permission."}
                     </p>
                 </>
             }
         >
             <div className="consent-section">
-                <h1>Parental Consent Required</h1>
+                <h1>{approvalData?.title || 'Parental Consent'} Required</h1>
 
                 <div className="info-cards">
-                    {PRIVACY_CARDS.map((card) => (
+                    {cardsToRender.map((card) => (
                         <ConsentInfoCard
                             key={card.id}
                             icon={card.icon}
@@ -81,59 +62,16 @@ function ParentalConsentScreen() {
                     ))}
                 </div>
 
-                <form className="consent-form" onSubmit={handleSubmit}>
-                    <h2>Required Parental Consent</h2>
-
-                    <label
-                        className={`checkbox-card ${isGuardianConfirmed ? 'checked' : ''}`}
-                    >
-                        <input
-                            type="checkbox"
-                            checked={isGuardianConfirmed}
-                            onChange={(e) => setIsGuardianConfirmed(e.target.checked)}
-                        />
-                        <span>
-                            I confirm that I am the child's parent or legal guardian and have
-                            the authority to create this account.
-                        </span>
-                    </label>
-
-                    <label className={`checkbox-card ${isDataConsented ? 'checked' : ''}`}>
-                        <input
-                            type="checkbox"
-                            checked={isDataConsented}
-                            onChange={(e) => setIsDataConsented(e.target.checked)}
-                        />
-                        <span>
-                            I consent to the collection and use of my child's data as
-                            described in the{' '}
-                            <Link
-                                to="/privacy-policy"
-                                onClick={(e) => e.stopPropagation()}
-                                className="policy-link"
-                            >
-                                Children's Privacy Policy
-                            </Link>
-                            .
-                        </span>
-                    </label>
-
-                    <div className="form-actions">
-                        <Link to="/start-learning" className="back-link">
-                            <FontAwesomeIcon icon={faArrowLeft} />
-                            Back to Account Setup
-                        </Link>
-
-                        <button
-                            type="submit"
-                            className="continue-btn"
-                            disabled={!canContinue}
-                        >
-                            Agree &amp; Continue
-                            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-                        </button>
-                    </div>
-                </form>
+                <ConsentForm
+                    isGuardianConfirmed={isGuardianConfirmed}
+                    setIsGuardianConfirmed={setIsGuardianConfirmed}
+                    isDataConsented={isDataConsented}
+                    setIsDataConsented={setIsDataConsented}
+                    isDisabled={isLoadingContent || isSubmitting}
+                    isSubmitting={isSubmitting}
+                    canContinue={canContinue}
+                    onSubmit={handleSubmit}
+                />
             </div>
         </AuthLayout>
     );

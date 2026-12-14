@@ -1,9 +1,4 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCircleInfo,
-  faSliders,
-  faShieldHalved,
-} from "@fortawesome/free-solid-svg-icons";
 
 function ConsentInfoCard({ icon, title, description }) {
     return (
