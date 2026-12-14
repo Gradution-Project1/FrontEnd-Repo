@@ -1,14 +1,17 @@
 import { Link } from 'react-router';
 import './Hero.css';
 import RafiqMascot from '../../../components/rafiq/RafiqMascot';
+import useHomeAuth from '../Hooks/useHomeAuth';
 
 function Hero() {
+    const { isAuthenticated } = useHomeAuth();
+
     return (
         <section className="hero-section" id="hero">
             <div className="container">
                 <div className="content">
                     <h2>
-                        Your Child's Journey Into the <br />
+                        Your Child&apos;s Journey Into the <br />
                         World of Coding <span className="text-blue">Starts Here.</span>
                     </h2>
                     <p>
@@ -16,8 +19,11 @@ function Hero() {
                         interactive lessons, personalized AI assistance, and fun challenges.
                     </p>
                     <div className="actions">
-                        <Link className="btn blue-btn" to="/start-learning">
-                            Start Learning
+                        <Link
+                            className="btn blue-btn"
+                            to={isAuthenticated ? '/dashboard' : '/signup'}
+                        >
+                            {isAuthenticated ? 'Go to Dashboard' : 'Start Learning'}
                         </Link>
                         <a className="btn white-btn" href="#about">
                             Explore Shater

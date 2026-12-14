@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import logo from '../../../assets/logo.png';
+import useHomeAuth from '../Hooks/useHomeAuth';
 import './Navbar.css';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isAuthenticated, isLoggingOut, handleLogout } = useHomeAuth();
 
   const closeMenu = () => setMenuOpen(false);
+
+  const onLogoutClick = () => {
+    closeMenu();
+    handleLogout();
+  };
 
   return (
     <header className="navbar">
@@ -52,12 +59,30 @@ function Navbar() {
         </nav>
 
         <div className="actions">
-          <Link to="/login" onClick={closeMenu}>
-            Login
-          </Link>
-          <Link className="start-btn" to="/start-learning" onClick={closeMenu}>
-            Start Learning
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link className="start-btn" to="/dashboard" onClick={closeMenu}>
+                Dashboard
+              </Link>
+              <button
+                type="button"
+                onClick={onLogoutClick}
+                disabled={isLoggingOut}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', font: 'inherit', color: 'white' }}
+              >
+                {isLoggingOut ? 'Logging out...' : 'Logout'}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" onClick={closeMenu}>
+                Login
+              </Link>
+              <Link className="start-btn" to="/signup" onClick={closeMenu}>
+                Start Learning
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
