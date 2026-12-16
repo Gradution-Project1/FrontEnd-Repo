@@ -50,11 +50,11 @@ export default function Rafiqmotion({state,ispasswordfocused}) {
    <AnimatePresence mode='wait'>
 
      {ispasswordfocused?<>
-    <motion.img key={`${state}closed_left`} variants={lefteyevariants} initial={{opacity:0}} animate={state} exit={{opacity:0}}  src={hand}  alt="rafiq"  className='absolute top-1/3 left-1/3' />
-    <motion.img key={`${state}closed_right`} variants={righteyevariants} initial={{opacity:0}} animate={state} exit={{opacity:0}}  src={hand} alt="rafiq"  className='absolute top-1/3 right-1/3' />
+    <motion.img key={`${state}closed_left`} variants={lefteyevariants} initial={state=='idle'?{}:{opacity:0}} animate={state} exit={{opacity:0}}  src={hand}  alt="rafiq"  className='absolute top-1/3 left-1/3' />
+    <motion.img key={`${state}closed_right`} variants={righteyevariants} initial={state=='idle'?{}:{opacity:0}} animate={state} exit={{opacity:0}}  src={hand} alt="rafiq"  className='absolute top-1/3 right-1/3' />
     </>:<>
-    <motion.img key={`${state}open_left`} variants={lefteyevariants} initial={{opacity:0}} animate={state} exit={{opacity:0}}  src={eye}  alt="rafiq"  className='absolute  top-1/3 left-1/3' />
-    <motion.img key={`${state}open_right`} variants={righteyevariants} initial={{opacity:0}} animate={state} exit={{opacity:0}} src={eye} alt="rafiq"  className='absolute  top-1/3 right-1/3' />
+    <motion.img key={`${state}open_left`} variants={lefteyevariants} initial={state=='idle'?{}:{opacity:0}} animate={state} exit={{opacity:0}}  src={eye}  alt="rafiq"  className='absolute  top-1/3 left-1/3' />
+    <motion.img key={`${state}open_right`} variants={righteyevariants} initial={state=='idle'?{}:{opacity:0}} animate={state} exit={{opacity:0}} src={eye} alt="rafiq"  className='absolute  top-1/3 right-1/3' />
     </>}
    </AnimatePresence>
     {ispasswordfocused?''
