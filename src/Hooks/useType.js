@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 export default function useType(message,speed=50){
     const [text, settext] = useState('')
      useEffect(() => {
+      settext('')
     let index = 0
     let timeout
     function type() {
@@ -23,7 +24,7 @@ export default function useType(message,speed=50){
     }
     type()
     return () => clearTimeout(timeout)
-  },[])
+  },[message])
   return text
 
 }

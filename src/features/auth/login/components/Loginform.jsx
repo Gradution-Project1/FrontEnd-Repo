@@ -12,10 +12,10 @@ import { GoogleLogin } from "@react-oauth/google";
 //client id =560640603463-f65gc3hobf2bh01gi22qeovv37s35h8b.apps.googleusercontent.com
 
 
-export default function Loginform() {
+export default function Loginform({setshowpassword,setispasswordfocused,setrafiqstate}) {
   const [rememberme, setrememberme] = useState(false)
 
-  const { register, handleSubmit, isDirty, isSubmitting, errors, isValid, onsubmit } = useLogin()
+  const { register, handleSubmit, isDirty, isSubmitting, errors, isValid, onsubmit } = useLogin(setrafiqstate)
   return <>
 
     <section className="lg:col-span-6 py-5 px-2  flex flex-col justify-start ">
@@ -26,8 +26,8 @@ export default function Loginform() {
         <form className=" max-w-sm mx-auto w-full " onSubmit={handleSubmit(onsubmit)}>
           <h1 className="font-semibold text-center text-3xl text-[#0E2149]">Welcome Back To Shater!</h1>
           <div className="inputs mt-10 space-y-4">
-            <Formfield id={'email'} placeholder={'e.g Mahmoud@gmail.com'} label={'Email'} inputtype={'text'} icon={faEnvelope} element={'input'} register={register} name={'email'} errors={errors} />
-            <Formfield id={'password'} placeholder={'At least 8 characters'} label={'Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'password'} errors={errors} />
+            <Formfield id={'email'} setispasswordfocused={setispasswordfocused} setrafiqstate={setrafiqstate} placeholder={'e.g Mahmoud@gmail.com'} label={'Email'} inputtype={'text'} icon={faEnvelope} element={'input'} register={register} name={'email'} errors={errors} />
+            <Formfield id={'password'} setrafiqstate={setrafiqstate} setshowpassword={setshowpassword} setispasswordfocused={setispasswordfocused} placeholder={'At least 8 characters'} label={'Password'} inputtype={'password'} icon={faLock} element={'input'} register={register} name={'password'} errors={errors} />
             <div onClick={() => {
               setrememberme(!rememberme)
             }} className="flex items-center justify-between gap-2">

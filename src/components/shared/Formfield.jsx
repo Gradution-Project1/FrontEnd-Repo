@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router";
 
 
-export default function Formfield({ label, id, icon, placeholder, inputtype, element, terms, setterms, register, name, errors, setValue }) {
+export default function Formfield({ label, id, icon,setrafiqstate, placeholder, inputtype, element, terms, setterms, register, name, errors, setValue,setispasswordfocused,setshowpassword }) {
     
     let returnelement;
     switch (element) {
@@ -14,7 +14,24 @@ export default function Formfield({ label, id, icon, placeholder, inputtype, ele
                         <label htmlFor={id}>{label}</label>
                     </div>
                     <div className="input relative">
-                        <input {...register(name)} type={inputtype} id={id} placeholder={placeholder} className="w-full border border-[#CBD5E1] transition-all duration-200 placeholder:text-sm placeholder:text-[#47556999] focus:outline-none focus:border-[#0E2149] rounded-xl py-2 px-8" />
+                        <input {...register(name)} onFocus={()=>{
+                            if(inputtype=='password'){
+                                setrafiqstate&&setrafiqstate('passfocused')
+                                setispasswordfocused&&setispasswordfocused(true)
+                            }
+                            else{
+                                setrafiqstate&&setrafiqstate('emailfocused')
+                                setispasswordfocused&&setispasswordfocused(false)
+                            }
+                        }} onBlur={(e)=>{
+                            register(name).onBlur(e)
+                            if(inputtype=='password'){
+                                setispasswordfocused&&setispasswordfocused(false)
+                                setrafiqstate&&setrafiqstate('idle')
+                            }else{
+                                setrafiqstate&&setrafiqstate('idle')
+                            }
+                        }} type={inputtype} id={id} placeholder={placeholder} className="w-full border border-[#CBD5E1] transition-all duration-200 placeholder:text-sm placeholder:text-[#47556999] focus:outline-none focus:border-[#0E2149] rounded-xl py-2 px-8" />
                         <FontAwesomeIcon className="absolute top-1/2 -translate-y-1/2 left-2 " icon={icon} />
                     </div>
                     <p className="text-red-500 text-sm">{errors[name] ? errors[name].message : ''}</p>

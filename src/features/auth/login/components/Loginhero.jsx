@@ -2,10 +2,14 @@ import logo from '../../../../assets/Logo 1.png'
 import rafiq from '../../../../assets/Frame 2.png'
 import { motion } from "motion/react"
 import useType from '../../../../Hooks/useType'
+import Rafiqmotion from '../../../../components/shared/Rafiqmotion'
+import { useState } from 'react'
 
-export default function Loginhero() {
-  const message = "Hi there! Ready to continue your coding adventure?"
+
+export default function Loginhero({ispasswordfocused,rafiqstate}) {
+  const message = rafiqstate=='passfocused'?'I’m not looking, I promise!':rafiqstate=='emailfocused'?'Hmm, Where should we send your badges?':"Hi there! Ready to continue your coding adventure?"
   const text = useType(message)
+ 
 
   return <>
     <section className="bg-[#0E2149] p-5 h-screen overflow-hidden flex flex-col      relative top-0 lg:col-span-2 after:w-25 after:h-25 after:rounded-full after:bg-[#3D6FE81A] after:absolute after:-top-5 after:-right-5 before:w-25 before:h-25 before:rounded-full before:bg-[#3D6FE81A] before:absolute before:-bottom-5 before:-left-3 ">
@@ -38,7 +42,7 @@ export default function Loginhero() {
             <span className='w-4 h-4 bg-white left-1/2 -translate-x-1/2 absolute rotate-45'></span>
 
           </motion.div>
-          <img className='w-3/4' src={rafiq} alt="rafiq" />
+          <Rafiqmotion state={rafiqstate} ispasswordfocused={ispasswordfocused}/>
         </div>
       </div>
 

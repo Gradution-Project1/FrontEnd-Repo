@@ -2,6 +2,7 @@ import logo from '../../../../assets/Logo 1.png'
 import rafiq from '../../../../assets/Frame 2.png'
 import { motion } from "motion/react"
 import useType from '../../../../Hooks/useType'
+import Rafiqmotion from '../../../../components/shared/Rafiqmotion'
 
 export default function Signuphero() {
   const message = "Hi! I'm Rafiq. Ready to code?"
@@ -32,7 +33,7 @@ export default function Signuphero() {
             <span className='w-4 h-4 bg-white left-1/2 -translate-x-1/2 absolute rotate-45'></span>
 
           </motion.div>
-          <img className='w-full' src={rafiq} alt="rafiq" />
+          <Rafiqmotion state={'idle'}/>
         </div>
       </div>
 
